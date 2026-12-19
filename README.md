@@ -39,8 +39,12 @@ For another device on a trusted local network, set `HOST=0.0.0.0` and a random
 a trusted reverse proxy. Do not forward the app's port to the public internet.
 The access token is kept in the current browser session only. Microphone access
 is requested only after pressing **Tekan untuk bicara**; browser speech
-recognition may use the browser vendor's service. There is no always-listening
-wake word.
+recognition may use the browser vendor's service. You can select from voices
+marked local by the operating system/browser; if none are available, speech
+output is disabled rather than sent to a cloud voice service. The app does not
+clone voices. Voice input is not identity verification and never grants
+elevated access; network access still requires the configured token. There is
+no always-listening wake word.
 
 ## Data and safety limits
 

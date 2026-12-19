@@ -25,6 +25,7 @@ test("serves the Guardian app with a restrictive content policy", async () => {
 
   assert.equal(response.status, 200);
   assert.match(html, /Guardian Assistant/);
+  assert.match(html, /voice-select/);
   assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
   assert.equal(manifest.short_name, "Guardian");
 });

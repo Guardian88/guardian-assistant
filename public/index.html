@@ -55,6 +55,12 @@
       <form id="chat-form" class="composer">
         <label class="visually-hidden" for="prompt">Pesan untuk Guardian</label>
         <textarea id="prompt" rows="2" maxlength="8000" placeholder="Tanyakan sesuatu kepada Guardian…" required></textarea>
+        <div class="voice-settings">
+          <label for="voice-select">Suara jawaban lokal (tersedia di perangkat)</label>
+          <select id="voice-select" aria-describedby="voice-note">
+            <option value="">Suara default perangkat</option>
+          </select>
+        </div>
         <div class="composer-actions">
           <div>
             <button id="voice-button" class="button secondary" type="button">Tekan untuk bicara</button>
@@ -62,7 +68,7 @@
           </div>
           <button id="send-button" class="button primary" type="submit">Kirim</button>
         </div>
-        <p id="voice-note" class="hint">Mikrofon hanya aktif setelah tombol bicara ditekan; tidak ada wake word yang selalu mendengarkan.</p>
+        <p id="voice-note" class="hint">Mikrofon hanya aktif setelah tombol ditekan. Browser dapat memproses audio; suara jawaban hanya memakai suara lokal. Suara tidak memverifikasi identitas.</p>
       </form>
 
       <footer>

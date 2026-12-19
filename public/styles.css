@@ -60,8 +60,18 @@ button { cursor: pointer; }
   padding: 11px 12px;
 }
 
+select {
+  width: 100%;
+  min-width: 0;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #0f172a;
+  padding: 10px 12px;
+}
+
 textarea { resize: vertical; min-height: 58px; max-height: 220px; }
-input:focus, textarea:focus, button:focus-visible, .file-button:focus-within { outline: 2px solid #60a5fa; outline-offset: 2px; }
+input:focus, textarea:focus, select:focus, button:focus-visible, .file-button:focus-within { outline: 2px solid #60a5fa; outline-offset: 2px; }
 
 .button {
   display: inline-flex;
@@ -94,6 +104,8 @@ input:focus, textarea:focus, button:focus-visible, .file-button:focus-within { o
 .file-list li { padding: 5px 9px; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-size: .78rem; }
 
 .composer { display: grid; gap: 10px; }
+.voice-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.voice-settings label { color: #cbd5e1; font-size: .85rem; }
 .composer-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .hint { margin-top: -3px; }
 footer { min-height: 38px; }
@@ -116,6 +128,7 @@ footer #error-message { color: #fca5a5; font-size: .85rem; }
   .conversation { min-height: 180px; }
   .composer-actions { align-items: flex-start; }
   .composer-actions > div { max-width: 75%; }
+  .voice-settings { grid-template-columns: 1fr; gap: 5px; }
   .button { padding: 9px 10px; font-size: .84rem; }
   .file-heading { flex-wrap: wrap; }
 }

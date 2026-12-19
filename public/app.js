@@ -8,12 +8,15 @@ const accessTokenInput = document.querySelector("#access-token");
 const sendButton = document.querySelector("#send-button");
 const voiceButton = document.querySelector("#voice-button");
 const speakButton = document.querySelector("#speak-button");
+const voiceSelect = document.querySelector("#voice-select");
 const messages = [];
 const documents = [];
 const maxFiles = 5;
 const maxFileBytes = 1024 * 1024;
 const maxContextChars = 12000;
 let lastAnswer = "";
+const speechSynthesis = window.speechSynthesis;
+const storedVoice = sessionStorage.getItem("guardian-speech-voice") ?? "";
 
 accessTokenInput.value = sessionStorage.getItem("guardian-access-token") ?? "";
 
@@ -172,13 +175,64 @@ if (!SpeechRecognition) {
   });
 }
 
+function populateVoices() {
+  if (!speechSynthesis) return;
+  const selectedVoice = voiceSelect.value || storedVoice;
+  const voices = speechSynthesis.getVoices().filter((voice) => voice.localService);
+  voiceSelect.replaceChildren(
+    new Option(voices.length ? "Suara lokal default" : "Suara lokal tidak tersedia", ""),
+  );
+  voiceSelect.disabled = voices.length === 0;
+  speakButton.disabled = voices.length === 0;
+  for (const voice of voices) {
+    const option = new Option(`${voice.name} (${voice.lang})`, voice.voiceURI);
+    voiceSelect.append(option);
+  }
+  if (selectedVoice && voices.some((voice) => voice.voiceURI === selectedVoice)) {
+    voiceSelect.value = selectedVoice;
+  } else if (voices.length > 0) {
+    voiceSelect.value = "";
+    if (selectedVoice) sessionStorage.removeItem("guardian-speech-voice");
+  }
+}
+
+if (speechSynthesis) {
+  populateVoices();
+  speechSynthesis.addEventListener("voiceschanged", populateVoices);
+  voiceSelect.addEventListener("change", () => {
+    if (voiceSelect.value) sessionStorage.setItem("guardian-speech-voice", voiceSelect.value);
+    else sessionStorage.removeItem("guardian-speech-voice");
+  });
+} else {
+  voiceSelect.disabled = true;
+  speakButton.disabled = true;
+}
+
 speakButton.addEventListener("click", () => {
-  if (!lastAnswer || !("speechSynthesis" in window)) {
+  if (!lastAnswer || !speechSynthesis) {
     showError("Belum ada jawaban untuk dibacakan.");
     return;
   }
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(new SpeechSynthesisUtterance(lastAnswer));
+  const utterance = new SpeechSynthesisUtterance(lastAnswer);
+  const voices = speechSynthesis.getVoices().filter((item) => item.localService);
+  const selectedVoice = voices.find((item) => item.voiceURI === voiceSelect.value);
+  if (voiceSelect.value && !selectedVoice) {
+    showError("Suara pilihan tidak lagi tersedia. Pilih suara perangkat yang tersedia.");
+    return;
+  }
+  const voice =
+    selectedVoice ??
+    voices.find((item) => item.lang.toLowerCase().startsWith("id")) ??
+    voices.find((item) => item.default) ??
+    voices[0];
+  if (!voice) {
+    showError("Perangkat tidak menyediakan suara lokal. Tidak ada audio yang dikirim ke cloud.");
+    return;
+  }
+  utterance.voice = voice;
+  utterance.lang = voice.lang;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
 });
 
 refreshStatus();
