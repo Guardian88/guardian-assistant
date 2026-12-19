@@ -1,0 +1,28 @@
+name: Guardian CI
+
+on:
+  push:
+    branches: ["Hello-wolrd#"]
+  pull_request:
+    branches: ["Hello-wolrd#"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check lib/validation.js
+          node --check public/app.js
+      - name: Run tests
+        run: npm test

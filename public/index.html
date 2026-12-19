@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Asisten pribadi lokal yang menjaga privasi file Anda.">
+    <title>Guardian Assistant</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ASISTEN LOKAL</p>
+          <h1>Guardian</h1>
+        </div>
+        <span id="model-status" class="status" role="status">Memeriksa model…</span>
+      </header>
+
+      <section class="privacy-note" aria-label="Privasi">
+        <strong>Privat secara default.</strong>
+        <span>Chat dan file pilihan hanya diproses oleh model lokal; tidak ada API cloud atau token berbayar.</span>
+      </section>
+
+      <section class="access-panel" aria-label="Akses jaringan">
+        <label for="access-token">Token akses jaringan (kosongkan untuk perangkat ini saja)</label>
+        <div class="token-row">
+          <input id="access-token" type="password" autocomplete="off" placeholder="Token sesi">
+          <button id="save-token" class="button secondary" type="button">Simpan sesi</button>
+        </div>
+      </section>
+
+      <section id="conversation" class="conversation" aria-live="polite" aria-label="Percakapan">
+        <article class="message assistant">
+          <strong>Guardian</strong>
+          <p>Saya siap membantu berdasarkan pesan dan file yang Anda pilih. Saya tidak dapat menjalankan perintah atau mengakses akun lain.</p>
+        </article>
+      </section>
+
+      <section class="file-panel" aria-label="File pilihan">
+        <div class="file-heading">
+          <div>
+            <h2>Dokumen pilihan</h2>
+            <p>File hanya dibaca di browser dan tidak disimpan oleh server.</p>
+          </div>
+          <label class="button secondary file-button" for="file-input">Pilih file</label>
+          <input id="file-input" type="file" accept=".txt,.md,.json,.csv,.log,.eml" multiple hidden>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <label class="visually-hidden" for="prompt">Pesan untuk Guardian</label>
+        <textarea id="prompt" rows="2" maxlength="8000" placeholder="Tanyakan sesuatu kepada Guardian…" required></textarea>
+        <div class="composer-actions">
+          <div>
+            <button id="voice-button" class="button secondary" type="button">Tekan untuk bicara</button>
+            <button id="speak-button" class="button secondary" type="button">Bacakan jawaban</button>
+          </div>
+          <button id="send-button" class="button primary" type="submit">Kirim</button>
+        </div>
+        <p id="voice-note" class="hint">Mikrofon hanya aktif setelah tombol bicara ditekan; tidak ada wake word yang selalu mendengarkan.</p>
+      </form>
+
+      <footer>
+        <span id="error-message" role="alert"></span>
+        <p>Model lokal dapat keliru. Periksa kembali keputusan penting dan jangan unggah rahasia.</p>
+      </footer>
+    </main>
+  </body>
+</html>
