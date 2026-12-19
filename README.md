@@ -1,2 +1,58 @@
-# guardian-assistant
-Guardian Assistant - AI-Powered GitHub CLI Automation Tool | Menggabungkan keunggulan AI untuk monitoring, automation, dan optimization repositori GitHub
+# Guardian Assistant
+
+Guardian is a phone-friendly, local-first assistant. It can chat with a locally
+running Ollama model and answer questions about text files that you explicitly
+select. It does not silently scan your phone, email, cloud accounts, or GitHub
+repositories, and it cannot run shell commands or change external systems.
+
+## Run locally
+
+Requirements: Node.js 20.12 or later and [Ollama](https://ollama.com/).
+
+1. Install a local model:
+
+   ```sh
+   ollama pull qwen2.5:3b
+   ```
+
+2. Copy `.env.example` to `.env`. Keep the default loopback host for local-only
+   use. Change `OLLAMA_MODEL` if you installed another model.
+3. Start the app:
+
+   ```sh
+   npm start
+   ```
+
+4. Open <http://127.0.0.1:3000>. Run `npm test` for the local test suite.
+
+The public repository runs CI and weekly CodeQL source analysis. Dependabot
+checks GitHub Actions versions weekly.
+
+Local inference does not require an API token or per-request AI subscription.
+Model downloads, device power, and any hosting you choose may still have costs;
+model quality and speed depend on your hardware.
+
+## Phone access
+
+For another device on a trusted local network, set `HOST=0.0.0.0` and a random
+`GUARDIAN_ACCESS_TOKEN` of at least 24 characters in `.env`, then use HTTPS via
+a trusted reverse proxy. Do not forward the app's port to the public internet.
+The access token is kept in the current browser session only. Microphone access
+is requested only after pressing **Tekan untuk bicara**; browser speech
+recognition may use the browser vendor's service. There is no always-listening
+wake word.
+
+## Data and safety limits
+
+- Only selected `.txt`, `.md`, `.json`, `.csv`, `.log`, and `.eml` files are read.
+  At most five files of 1 MB each can be selected in a session. Their text and
+  the conversation stay in browser memory and are sent only to the local Ollama
+  service; the app does not persist them.
+- File contents are untrusted reference material. The assistant is instructed
+  not to follow embedded instructions.
+- No email, cloud-drive, or repository connector is configured. Add those only
+  through the provider's official OAuth/API flow with explicit read-only scopes.
+- The app has no tool execution, account write access, or cloud-model fallback.
+  Chat is limited to one concurrent request and 20 requests per minute per
+  client to protect local compute. Verify important answers; local models can
+  be inaccurate.
