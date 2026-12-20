@@ -60,7 +60,11 @@ device speech without Ollama, or adjust the speech rate before playing an answer
 Install Guardian as a PWA on the same device to use Android's **Share → Guardian**
 action for selected text and web links. The shared content is held briefly in
 memory for a one-time import; links are not fetched. This does not grant access
-to other apps or accounts, and automatic scanning remains disabled.
+to other apps or accounts, and automatic scanning remains disabled. For Android,
+run Guardian on the phone (for example in Termux), open `http://127.0.0.1:3000`
+in Chrome, install it from the browser menu, then use **Share → Guardian** in
+another app and review the draft before sending. The remote preview cannot act
+as the phone's local share target.
 
 ## Data and safety limits
 
