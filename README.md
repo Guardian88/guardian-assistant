@@ -55,7 +55,8 @@ clone voices. Voice input is not identity verification and never grants
 elevated access; network access still requires the configured token. There is
 no always-listening wake word.
 The animated status indicator shows when Guardian is listening, processing, or
-speaking; it is not a live microphone waveform.
+speaking; it is not a live microphone waveform. Use **Uji suara** to test
+device speech without Ollama, or adjust the speech rate before playing an answer.
 
 ## Data and safety limits
 

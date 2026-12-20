@@ -10,7 +10,10 @@ const accessTokenInput = document.querySelector("#access-token");
 const sendButton = document.querySelector("#send-button");
 const voiceButton = document.querySelector("#voice-button");
 const speakButton = document.querySelector("#speak-button");
+const testVoiceButton = document.querySelector("#test-voice-button");
 const voiceSelect = document.querySelector("#voice-select");
+const speechRateInput = document.querySelector("#speech-rate");
+const speechRateValue = document.querySelector("#speech-rate-value");
 const responseLanguageSelect = document.querySelector("#response-language");
 const assistantVisualizer = document.querySelector("#assistant-visualizer");
 const assistantState = document.querySelector("#assistant-state");
@@ -23,11 +26,19 @@ const documents = [];
 const maxFiles = 5;
 const maxFileBytes = 1024 * 1024;
 const maxContextChars = 12000;
+const DEFAULT_SPEECH_RATE = 1.15;
 let lastAnswer = "";
 const speechSynthesis = window.speechSynthesis;
 const storedVoice = sessionStorage.getItem("guardian-speech-voice") ?? "";
+const storedSpeechRate = Number(sessionStorage.getItem("guardian-speech-rate"));
+const initialSpeechRate =
+  Number.isFinite(storedSpeechRate) && storedSpeechRate >= 0.8 && storedSpeechRate <= 1.5
+    ? storedSpeechRate
+    : DEFAULT_SPEECH_RATE;
 
 accessTokenInput.value = sessionStorage.getItem("guardian-access-token") ?? "";
+speechRateInput.value = String(initialSpeechRate);
+speechRateValue.value = `${initialSpeechRate.toFixed(2).replace(".", ",")}×`;
 const storedLanguage = sessionStorage.getItem("guardian-response-language");
 if (Array.from(responseLanguageSelect.options).some((option) => option.value === storedLanguage)) {
   responseLanguageSelect.value = storedLanguage;
@@ -42,6 +53,12 @@ function setAssistantState(state, label) {
 
 responseLanguageSelect.addEventListener("change", () => {
   sessionStorage.setItem("guardian-response-language", responseLanguageSelect.value);
+});
+
+speechRateInput.addEventListener("input", () => {
+  const rate = Number(speechRateInput.value);
+  speechRateValue.value = `${rate.toFixed(2).replace(".", ",")}×`;
+  sessionStorage.setItem("guardian-speech-rate", String(rate));
 });
 
 function authorizationHeaders() {
@@ -241,6 +258,7 @@ function populateVoices() {
   );
   voiceSelect.disabled = voices.length === 0;
   speakButton.disabled = voices.length === 0;
+  testVoiceButton.disabled = voices.length === 0;
   for (const voice of voices) {
     const option = new Option(`${voice.name} (${voice.lang})`, voice.voiceURI);
     voiceSelect.append(option);
@@ -263,14 +281,15 @@ if (speechSynthesis) {
 } else {
   voiceSelect.disabled = true;
   speakButton.disabled = true;
+  testVoiceButton.disabled = true;
 }
 
-speakButton.addEventListener("click", () => {
-  if (!lastAnswer || !speechSynthesis) {
-    showError("Belum ada jawaban untuk dibacakan.");
+function speakText(text) {
+  if (!text || !speechSynthesis) {
+    showError("Teks suara tidak tersedia.");
     return;
   }
-  const utterance = new SpeechSynthesisUtterance(lastAnswer);
+  const utterance = new SpeechSynthesisUtterance(text);
   utterance.onstart = () => setAssistantState("speaking", "Guardian sedang membacakan jawaban.");
   utterance.onend = () => setAssistantState("ready", "Selesai berbicara. Siap melanjutkan.");
   utterance.onerror = () => {
@@ -294,8 +313,22 @@ speakButton.addEventListener("click", () => {
   }
   utterance.voice = voice;
   utterance.lang = voice.lang;
+  utterance.rate = Number(speechRateInput.value);
   speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
+}
+
+speakButton.addEventListener("click", () => {
+  if (!lastAnswer) {
+    showError("Belum ada jawaban untuk dibacakan.");
+    return;
+  }
+  speakText(lastAnswer);
+});
+
+testVoiceButton.addEventListener("click", () => {
+  showError("");
+  speakText("Halo, saya Guardian. Ini contoh uji suara.");
 });
 
 refreshStatus();

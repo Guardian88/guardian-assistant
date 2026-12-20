@@ -131,6 +131,9 @@ input:focus, textarea:focus, select:focus, button:focus-visible, .file-button:fo
 .composer { display: grid; gap: 10px; }
 .voice-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
 .voice-settings label { color: #cbd5e1; font-size: .85rem; }
+.speech-rate { display: grid; gap: 5px; }
+.speech-rate label { display: flex; justify-content: space-between; color: #cbd5e1; font-size: .85rem; }
+.speech-rate input { width: 100%; accent-color: #93c5fd; }
 .language-settings { display: grid; gap: 6px; }
 .language-settings label { color: #cbd5e1; font-size: .85rem; }
 .composer-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
