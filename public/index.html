@@ -20,6 +20,19 @@
         <span id="model-status" class="status" role="status">Memeriksa model…</span>
       </header>
 
+      <section class="assistant-visual-panel" aria-label="Status Guardian">
+        <div id="assistant-visualizer" class="assistant-visualizer" data-state="ready" role="status" aria-live="polite">
+          <div class="assistant-orb" aria-hidden="true">
+            <div class="assistant-bars"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div>
+            <strong>Guardian</strong>
+            <p id="assistant-state">Siap. Tekan tombol mikrofon untuk berbicara.</p>
+          </div>
+        </div>
+        <p class="hint">Animasi menunjukkan status mendengarkan, berpikir, atau berbicara—bukan pengukur gelombang audio.</p>
+      </section>
+
       <section class="privacy-note" aria-label="Privasi">
         <strong>Privat secara default.</strong>
         <span>Chat dan file pilihan hanya diproses oleh model lokal; tidak ada API cloud atau token berbayar.</span>
@@ -44,7 +57,7 @@
         <div class="file-heading">
           <div>
             <h2>Dokumen pilihan</h2>
-            <p>File hanya dibaca di browser dan tidak disimpan oleh server.</p>
+            <p>File pilihan tidak disimpan. Dari aplikasi lain, gunakan menu Bagikan → Guardian; tidak ada pemindaian otomatis.</p>
           </div>
           <label class="button secondary file-button" for="file-input">Pilih file</label>
           <input id="file-input" type="file" accept=".txt,.md,.json,.csv,.log,.eml" multiple hidden>
@@ -52,17 +65,61 @@
         <ul id="file-list" class="file-list"></ul>
       </section>
 
+      <section class="market-panel" aria-labelledby="market-heading">
+        <h2 id="market-heading">Skenario pasar 24 jam</h2>
+        <p>Tempel 2–100 harga berurutan (paling lama ke terbaru). Gunakan titik untuk desimal; pisahkan harga dengan baris, koma, atau titik koma. Data bot/feed harus Anda sediakan; tidak ada akses langsung atau eksekusi transaksi.</p>
+        <label for="market-asset">Nama aset (opsional)</label>
+        <input id="market-asset" type="text" maxlength="40" placeholder="Contoh: saham atau pasangan mata uang">
+        <label for="market-interval">Interval harga dan sumber (opsional)</label>
+        <input id="market-interval" type="text" maxlength="80" placeholder="Contoh: harga per jam, sumber dan waktu pengambilan">
+        <label for="market-prices">Harga</label>
+        <textarea id="market-prices" rows="3" maxlength="2000" placeholder="100&#10;102.5&#10;99"></textarea>
+        <button id="prepare-market-analysis" class="button secondary" type="button">Siapkan skenario di chat</button>
+        <p class="hint">Ringkasan dan skenario hanya draf. Tinjau data dan ketidakpastian, lalu tekan Kirim untuk meminta analisis model lokal.</p>
+      </section>
+
       <form id="chat-form" class="composer">
         <label class="visually-hidden" for="prompt">Pesan untuk Guardian</label>
         <textarea id="prompt" rows="2" maxlength="8000" placeholder="Tanyakan sesuatu kepada Guardian…" required></textarea>
+        <div class="language-settings">
+          <label for="response-language">Bahasa jawaban / latihan</label>
+          <select id="response-language" aria-describedby="language-note">
+            <option value="auto">Ikuti bahasa percakapan (otomatis)</option>
+            <option value="id">Bahasa Indonesia sehari-hari</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh">中文</option>
+            <option value="ru">Русский</option>
+          </select>
+          <p id="language-note" class="hint">Minta Guardian menjadi tutor untuk berlatih. Pilihan tersimpan di sesi ini; kemampuan bahasa bergantung pada model lokal.</p>
+        </div>
+        <div class="voice-settings">
+          <label for="voice-select">Suara jawaban lokal (tersedia di perangkat)</label>
+          <select id="voice-select" aria-describedby="voice-note">
+            <option value="">Suara default perangkat</option>
+          </select>
+        </div>
+        <div class="speech-rate">
+          <label for="speech-rate">Kecepatan suara <output id="speech-rate-value" for="speech-rate">1,15×</output></label>
+          <input id="speech-rate" type="range" min="0.8" max="1.5" step="0.05" value="1.15">
+        </div>
         <div class="composer-actions">
           <div>
             <button id="voice-button" class="button secondary" type="button">Tekan untuk bicara</button>
             <button id="speak-button" class="button secondary" type="button">Bacakan jawaban</button>
+            <button id="test-voice-button" class="button secondary" type="button">Uji suara</button>
           </div>
           <button id="send-button" class="button primary" type="submit">Kirim</button>
         </div>
-        <p id="voice-note" class="hint">Mikrofon hanya aktif setelah tombol bicara ditekan; tidak ada wake word yang selalu mendengarkan.</p>
+        <p id="voice-note" class="hint">Uji suara tidak memerlukan model AI. Atur kecepatannya di atas. Mikrofon hanya aktif setelah tombol ditekan; browser dapat memproses audio. Suara tidak memverifikasi identitas.</p>
       </form>
 
       <footer>
