@@ -11,6 +11,9 @@ const sendButton = document.querySelector("#send-button");
 const voiceButton = document.querySelector("#voice-button");
 const speakButton = document.querySelector("#speak-button");
 const voiceSelect = document.querySelector("#voice-select");
+const responseLanguageSelect = document.querySelector("#response-language");
+const assistantVisualizer = document.querySelector("#assistant-visualizer");
+const assistantState = document.querySelector("#assistant-state");
 const marketAssetInput = document.querySelector("#market-asset");
 const marketIntervalInput = document.querySelector("#market-interval");
 const marketPricesInput = document.querySelector("#market-prices");
@@ -25,6 +28,21 @@ const speechSynthesis = window.speechSynthesis;
 const storedVoice = sessionStorage.getItem("guardian-speech-voice") ?? "";
 
 accessTokenInput.value = sessionStorage.getItem("guardian-access-token") ?? "";
+const storedLanguage = sessionStorage.getItem("guardian-response-language");
+if (Array.from(responseLanguageSelect.options).some((option) => option.value === storedLanguage)) {
+  responseLanguageSelect.value = storedLanguage;
+} else if (storedLanguage) {
+  sessionStorage.removeItem("guardian-response-language");
+}
+
+function setAssistantState(state, label) {
+  assistantVisualizer.dataset.state = state;
+  assistantState.textContent = label;
+}
+
+responseLanguageSelect.addEventListener("change", () => {
+  sessionStorage.setItem("guardian-response-language", responseLanguageSelect.value);
+});
 
 function authorizationHeaders() {
   const token = sessionStorage.getItem("guardian-access-token");
@@ -145,6 +163,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
 
   showError("");
   promptInput.value = "";
+  setAssistantState("thinking", "Sedang menyiapkan jawaban…");
   messages.push({ role: "user", content: text });
   while (messages.length > 10) messages.shift();
   addMessage("user", text);
@@ -160,7 +179,11 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json", ...authorizationHeaders() },
-      body: JSON.stringify({ messages, context }),
+      body: JSON.stringify({
+        messages,
+        context,
+        responseLanguage: responseLanguageSelect.value,
+      }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error ?? "Permintaan gagal.");
@@ -175,6 +198,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     sendButton.disabled = false;
     sendButton.textContent = "Kirim";
     promptInput.focus();
+    setAssistantState("ready", "Siap mendengarkan atau menerima pesan berikutnya.");
   }
 });
 
@@ -189,15 +213,21 @@ if (!SpeechRecognition) {
     recognition.lang = "id-ID";
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
+    recognition.onstart = () => setAssistantState("listening", "Mendengarkan. Silakan berbicara.");
     recognition.onresult = (event) => {
       promptInput.value = event.results[0][0].transcript;
       promptInput.focus();
     };
-    recognition.onerror = () => showError("Pengenalan suara gagal atau izin mikrofon ditolak.");
+    recognition.onend = () => setAssistantState("ready", "Selesai mendengarkan. Periksa teks sebelum mengirim.");
+    recognition.onerror = () => {
+      showError("Pengenalan suara gagal atau izin mikrofon ditolak.");
+      setAssistantState("ready", "Mikrofon tidak aktif. Periksa izin browser lalu coba lagi.");
+    };
     try {
       recognition.start();
     } catch {
       showError("Tidak dapat memulai mikrofon. Periksa izin browser dan coba lagi.");
+      setAssistantState("ready", "Mikrofon tidak aktif. Periksa izin browser lalu coba lagi.");
     }
   });
 }
@@ -241,6 +271,12 @@ speakButton.addEventListener("click", () => {
     return;
   }
   const utterance = new SpeechSynthesisUtterance(lastAnswer);
+  utterance.onstart = () => setAssistantState("speaking", "Guardian sedang membacakan jawaban.");
+  utterance.onend = () => setAssistantState("ready", "Selesai berbicara. Siap melanjutkan.");
+  utterance.onerror = () => {
+    showError("Suara jawaban tidak dapat diputar.");
+    setAssistantState("ready", "Pemutaran suara berhenti. Anda tetap dapat membaca jawaban.");
+  };
   const voices = speechSynthesis.getVoices().filter((item) => item.localService);
   const selectedVoice = voices.find((item) => item.voiceURI === voiceSelect.value);
   if (voiceSelect.value && !selectedVoice) {

@@ -20,6 +20,19 @@
         <span id="model-status" class="status" role="status">Memeriksa model…</span>
       </header>
 
+      <section class="assistant-visual-panel" aria-label="Status Guardian">
+        <div id="assistant-visualizer" class="assistant-visualizer" data-state="ready" role="status" aria-live="polite">
+          <div class="assistant-orb" aria-hidden="true">
+            <div class="assistant-bars"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div>
+            <strong>Guardian</strong>
+            <p id="assistant-state">Siap. Tekan tombol mikrofon untuk berbicara.</p>
+          </div>
+        </div>
+        <p class="hint">Animasi menunjukkan status mendengarkan, berpikir, atau berbicara—bukan pengukur gelombang audio.</p>
+      </section>
+
       <section class="privacy-note" aria-label="Privasi">
         <strong>Privat secara default.</strong>
         <span>Chat dan file pilihan hanya diproses oleh model lokal; tidak ada API cloud atau token berbayar.</span>
@@ -68,6 +81,26 @@
       <form id="chat-form" class="composer">
         <label class="visually-hidden" for="prompt">Pesan untuk Guardian</label>
         <textarea id="prompt" rows="2" maxlength="8000" placeholder="Tanyakan sesuatu kepada Guardian…" required></textarea>
+        <div class="language-settings">
+          <label for="response-language">Bahasa jawaban / latihan</label>
+          <select id="response-language" aria-describedby="language-note">
+            <option value="auto">Ikuti bahasa percakapan (otomatis)</option>
+            <option value="id">Bahasa Indonesia sehari-hari</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh">中文</option>
+            <option value="ru">Русский</option>
+          </select>
+          <p id="language-note" class="hint">Minta Guardian menjadi tutor untuk berlatih. Pilihan tersimpan di sesi ini; kemampuan bahasa bergantung pada model lokal.</p>
+        </div>
         <div class="voice-settings">
           <label for="voice-select">Suara jawaban lokal (tersedia di perangkat)</label>
           <select id="voice-select" aria-describedby="voice-note">

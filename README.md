@@ -37,7 +37,9 @@ Guardian defaults to conversational Indonesian and otherwise tries to match the
 language you use. It can help explain and draft code in requested languages,
 but capability depends on the local model; generated code is not executed or
 verified by the app. Language matching uses the current conversation only; the
-app does not train the model or retain a long-term language profile.
+app does not train the model or retain a long-term language profile. Choose a
+reply language or ask Guardian to tutor you; language practice adapts within
+the current chat only.
 
 ## Phone access
 
@@ -52,6 +54,8 @@ output is disabled rather than sent to a cloud voice service. The app does not
 clone voices. Voice input is not identity verification and never grants
 elevated access; network access still requires the configured token. There is
 no always-listening wake word.
+The animated status indicator shows when Guardian is listening, processing, or
+speaking; it is not a live microphone waveform.
 
 ## Data and safety limits
 
