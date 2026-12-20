@@ -57,6 +57,10 @@ no always-listening wake word.
 The animated status indicator shows when Guardian is listening, processing, or
 speaking; it is not a live microphone waveform. Use **Uji suara** to test
 device speech without Ollama, or adjust the speech rate before playing an answer.
+Install Guardian as a PWA on the same device to use Android's **Share → Guardian**
+action for selected text and web links. The shared content is held briefly in
+memory for a one-time import; links are not fetched. This does not grant access
+to other apps or accounts, and automatic scanning remains disabled.
 
 ## Data and safety limits
 
