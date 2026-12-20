@@ -16,7 +16,9 @@ Requirements: Node.js 20.12 or later and [Ollama](https://ollama.com/).
    ```
 
 2. Copy `.env.example` to `.env`. Keep the default loopback host for local-only
-   use. Change `OLLAMA_MODEL` if you installed another model.
+   use. Change `OLLAMA_MODEL` to the exact tag of another installed model if
+   desired, including a Llama-family model supported by Ollama. This does not
+   connect to a Meta AI account or service.
 3. Start the app:
 
    ```sh
@@ -31,6 +33,11 @@ checks GitHub Actions versions weekly.
 Local inference does not require an API token or per-request AI subscription.
 Model downloads, device power, and any hosting you choose may still have costs;
 model quality and speed depend on your hardware.
+Guardian defaults to conversational Indonesian and otherwise tries to match the
+language you use. It can help explain and draft code in requested languages,
+but capability depends on the local model; generated code is not executed or
+verified by the app. Language matching uses the current conversation only; the
+app does not train the model or retain a long-term language profile.
 
 ## Phone access
 
@@ -60,3 +67,8 @@ no always-listening wake word.
   Chat is limited to one concurrent request and 20 requests per minute per
   client to protect local compute. Verify important answers; local models can
   be inaccurate.
+- Market summaries are limited to simple calculations on prices you enter
+  yourself. There is no live market feed, bot tracking, broker/exchange
+  connection, or automatic trade execution. The model is instructed not to
+  give personalized buy/sell recommendations; treat its market commentary as
+  unverified, and remember that past movement does not guarantee future results.

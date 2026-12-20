@@ -1,3 +1,5 @@
+import { summarizePriceSeries } from "/market-analysis.js";
+
 const conversation = document.querySelector("#conversation");
 const promptInput = document.querySelector("#prompt");
 const fileInput = document.querySelector("#file-input");
@@ -9,6 +11,9 @@ const sendButton = document.querySelector("#send-button");
 const voiceButton = document.querySelector("#voice-button");
 const speakButton = document.querySelector("#speak-button");
 const voiceSelect = document.querySelector("#voice-select");
+const marketAssetInput = document.querySelector("#market-asset");
+const marketPricesInput = document.querySelector("#market-prices");
+const prepareMarketAnalysisButton = document.querySelector("#prepare-market-analysis");
 const messages = [];
 const documents = [];
 const maxFiles = 5;
@@ -65,6 +70,26 @@ document.querySelector("#save-token").addEventListener("click", () => {
   else sessionStorage.removeItem("guardian-access-token");
   showError("");
   refreshStatus();
+});
+
+prepareMarketAnalysisButton.addEventListener("click", () => {
+  showError("");
+  try {
+    const summary = summarizePriceSeries({
+      asset: marketAssetInput.value,
+      pricesText: marketPricesInput.value,
+    });
+    const question =
+      "Jelaskan data pasar historis berikut secara edukatif. Bedakan fakta hitungan dari kemungkinan yang tidak pasti; jangan memberi instruksi beli/jual atau menganggapnya prediksi.";
+    const draft = [promptInput.value.trim(), question, summary].filter(Boolean).join("\n\n");
+    if (draft.length > promptInput.maxLength) {
+      throw new RangeError("Draf melebihi batas pesan. Hapus sebagian teks lalu coba lagi.");
+    }
+    promptInput.value = draft;
+    promptInput.focus();
+  } catch (error) {
+    showError(error.message);
+  }
 });
 
 fileInput.addEventListener("change", async () => {

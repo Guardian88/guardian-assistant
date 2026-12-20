@@ -52,6 +52,17 @@
         <ul id="file-list" class="file-list"></ul>
       </section>
 
+      <section class="market-panel" aria-labelledby="market-heading">
+        <h2 id="market-heading">Ringkasan data pasar</h2>
+        <p>Tempel 2–100 harga berurutan (paling lama ke terbaru). Gunakan titik untuk desimal; pisahkan harga dengan baris, koma, atau titik koma. Sertakan sumber dan interval bila diketahui. Tidak ada feed langsung atau eksekusi transaksi.</p>
+        <label for="market-asset">Nama aset (opsional)</label>
+        <input id="market-asset" type="text" maxlength="40" placeholder="Contoh: saham atau pasangan mata uang">
+        <label for="market-prices">Harga</label>
+        <textarea id="market-prices" rows="3" maxlength="2000" placeholder="100&#10;102.5&#10;99"></textarea>
+        <button id="prepare-market-analysis" class="button secondary" type="button">Siapkan ringkasan di chat</button>
+        <p class="hint">Tombol hanya mengisi draf pesan. Periksa datanya lalu tekan Kirim bila ingin meminta analisis dari model lokal.</p>
+      </section>
+
       <form id="chat-form" class="composer">
         <label class="visually-hidden" for="prompt">Pesan untuk Guardian</label>
         <textarea id="prompt" rows="2" maxlength="8000" placeholder="Tanyakan sesuatu kepada Guardian…" required></textarea>

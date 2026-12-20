@@ -22,12 +22,17 @@ test("serves the Guardian app with a restrictive content policy", async () => {
   const html = await response.text();
   const manifestResponse = await fetch(`${baseUrl}/manifest.webmanifest`);
   const manifest = await manifestResponse.json();
+  const analysisModule = await fetch(`${baseUrl}/market-analysis.js`);
+  const analysisSource = await analysisModule.text();
 
   assert.equal(response.status, 200);
   assert.match(html, /Guardian Assistant/);
   assert.match(html, /voice-select/);
+  assert.match(html, /prepare-market-analysis/);
   assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
   assert.equal(manifest.short_name, "Guardian");
+  assert.equal(analysisModule.status, 200);
+  assert.match(analysisSource, /summarizePriceSeries/);
 });
 
 test("rejects cross-origin API requests", async () => {
