@@ -12,6 +12,7 @@ const voiceButton = document.querySelector("#voice-button");
 const speakButton = document.querySelector("#speak-button");
 const voiceSelect = document.querySelector("#voice-select");
 const marketAssetInput = document.querySelector("#market-asset");
+const marketIntervalInput = document.querySelector("#market-interval");
 const marketPricesInput = document.querySelector("#market-prices");
 const prepareMarketAnalysisButton = document.querySelector("#prepare-market-analysis");
 const messages = [];
@@ -77,10 +78,11 @@ prepareMarketAnalysisButton.addEventListener("click", () => {
   try {
     const summary = summarizePriceSeries({
       asset: marketAssetInput.value,
+      interval: marketIntervalInput.value,
       pricesText: marketPricesInput.value,
     });
     const question =
-      "Jelaskan data pasar historis berikut secara edukatif. Bedakan fakta hitungan dari kemungkinan yang tidak pasti; jangan memberi instruksi beli/jual atau menganggapnya prediksi.";
+      "Buat skenario bersyarat untuk 24 jam ke depan berdasarkan data historis ini. Pisahkan fakta dari kemungkinan, sebutkan data yang kurang dan ketidakpastian; jangan mengarang probabilitas/target harga atau memberi instruksi beli/jual.";
     const draft = [promptInput.value.trim(), question, summary].filter(Boolean).join("\n\n");
     if (draft.length > promptInput.maxLength) {
       throw new RangeError("Draf melebihi batas pesan. Hapus sebagian teks lalu coba lagi.");

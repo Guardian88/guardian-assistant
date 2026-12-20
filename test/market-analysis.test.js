@@ -5,9 +5,11 @@ import { summarizePriceSeries } from "../public/market-analysis.js";
 test("summarizes historical price changes and drawdown without forecasting", () => {
   const summary = summarizePriceSeries({
     asset: "Contoh",
+    interval: "per jam, data lokal",
     pricesText: "100\n120\n90",
   });
 
+  assert.match(summary, /Interval dan sumber: per jam, data lokal/);
   assert.match(summary, /Perubahan antara harga pertama dan terakhir: -10\.00%/);
   assert.match(summary, /Pergerakan antar-harga: 1 naik, 1 turun, 0 tetap/);
   assert.match(summary, /Penurunan terbesar dari puncak sebelumnya dalam sampel: -25\.00%/);

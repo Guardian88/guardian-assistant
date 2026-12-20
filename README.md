@@ -68,7 +68,11 @@ no always-listening wake word.
   client to protect local compute. Verify important answers; local models can
   be inaccurate.
 - Market summaries are limited to simple calculations on prices you enter
-  yourself. There is no live market feed, bot tracking, broker/exchange
-  connection, or automatic trade execution. The model is instructed not to
-  give personalized buy/sell recommendations; treat its market commentary as
-  unverified, and remember that past movement does not guarantee future results.
+  yourself and optional 24-hour conditional scenarios. There is no live market
+  feed, bot tracking, broker/exchange connection, or automatic trade execution.
+  The model is instructed not to give personalized buy/sell recommendations;
+  treat its market commentary as unverified, and remember that past movement
+  does not guarantee future results.
+- RF explanations are educational and limited to measurements you provide;
+  Guardian cannot access radio hardware or scan, track, intercept, or interfere
+  with communications.

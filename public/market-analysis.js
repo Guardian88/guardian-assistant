@@ -5,7 +5,7 @@ function formatPercent(value) {
   return `${rounded > 0 ? "+" : ""}${rounded.toFixed(2)}%`;
 }
 
-export function summarizePriceSeries({ asset, pricesText }) {
+export function summarizePriceSeries({ asset, interval, pricesText }) {
   if (typeof pricesText !== "string") {
     throw new TypeError("Masukkan daftar harga sebagai teks.");
   }
@@ -48,9 +48,12 @@ export function summarizePriceSeries({ asset, pricesText }) {
 
   const cleanAsset =
     typeof asset === "string" ? asset.replace(/[\r\n\t]/g, " ").trim().slice(0, 40) : "";
+  const cleanInterval =
+    typeof interval === "string" ? interval.replace(/[\r\n\t]/g, " ").trim().slice(0, 80) : "";
 
   return [
     `Aset: ${cleanAsset || "tidak disebutkan"}`,
+    `Interval dan sumber: ${cleanInterval || "tidak disebutkan; tidak diverifikasi"}`,
     `Jumlah harga berurutan: ${prices.length} (input dari paling lama ke terbaru; sumber dan waktu tidak diverifikasi)`,
     `Perubahan antara harga pertama dan terakhir: ${formatPercent(change)}`,
     `Rentang input: ${low} sampai ${high}`,
