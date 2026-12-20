@@ -66,6 +66,63 @@ in Chrome, install it from the browser menu, then use **Share → Guardian** in
 another app and review the draft before sending. The remote preview cannot act
 as the phone's local share target.
 
+## Calling Guardian from Gemini CLI or Copilot IDEs
+
+The local MCP server exposes one tool, `guardian_chat`, which forwards only the
+prompt and chosen reply language to Guardian's local chat endpoint. It cannot
+read files or perform actions in other apps. Start Ollama and `npm start` first,
+then configure `mcp-server.js` as a local stdio server.
+
+For GitHub Copilot in VS Code, add this to `.vscode/mcp.json`, replacing the
+script path with its absolute path:
+
+```json
+{
+  "servers": {
+    "guardian": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/guardian-assistant/mcp-server.js"],
+      "env": {
+        "GUARDIAN_MCP_ENDPOINT": "http://127.0.0.1:3000/api/chat"
+      }
+    }
+  }
+}
+```
+
+For Gemini CLI, add the equivalent server to `~/.gemini/settings.json` under
+`mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "guardian": {
+      "command": "node",
+      "args": ["/absolute/path/to/guardian-assistant/mcp-server.js"],
+      "timeout": 180000,
+      "trust": false
+    }
+  }
+}
+```
+
+Restart the client and enable the Guardian MCP tool. Do not mark the server as
+trusted or share secrets through it. When using Gemini or Copilot, the prompt
+and Guardian's response also pass through that provider's AI service; use the
+local Guardian PWA instead for private conversations. The Gemini phone app does
+not directly load a local MCP process; on Android, use Guardian's PWA and its
+explicit Share action. This MCP configuration is for Gemini CLI and Copilot
+IDEs that support MCP, not their mobile chat apps.
+If Guardian is configured with `GUARDIAN_ACCESS_TOKEN`, make that same token
+available to the MCP process through the client's protected environment input;
+never commit it in MCP configuration.
+
+The supplied Mega-Cloud PDF is a proposal, not deployed infrastructure. This
+repository does not provision AWS/GCP, HSMs, biometric authentication,
+immutable audit storage, or unrestricted app access. The GitHub MCP setup
+document configures GitHub's MCP server, not this Guardian server.
+
 ## Data and safety limits
 
 - Only selected `.txt`, `.md`, `.json`, `.csv`, `.log`, and `.eml` files are read.
